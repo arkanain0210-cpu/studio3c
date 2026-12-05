@@ -39,7 +39,10 @@
 - 주소: `/content-map` (파일은 `public/content-map/index.html`, 연결은 `next.config.ts`의 rewrite)
 - 문서·데이터(레퍼런스 26편, 대본 100편 전사·분석)는 그 HTML 한 파일 안에 들어 있다
 - 폰트(Pretendard, SIL OFL)는 `public/content-map/fonts/`에 직접 둔다
-- **영상·구간 카드 이미지·대본 썸네일은 아직 원래 Railway 서버에서 불러온다.** 그 서버가 내려가면 이 부분만 빈칸이 된다
+- **영상·구간 카드 이미지·대본 썸네일은 아직 원래 Railway 서버에 있다.** 페이지는 이 사이트 주소
+  (`/content-map/media/…`, `/content-map/content_reference_web/…`, `/content-map/script-thumbnails/…`)로 요청하고,
+  `next.config.ts`의 rewrite가 Railway로 대신 받아 온다. 다른 도메인에서 Railway 주소를 직접 쓰면 미디어가 뜨지 않았다
+  (그 서버가 다른 출처의 요청을 막는 것으로 보인다). Railway 서버가 내려가면 이 부분만 빈칸이 된다
 - `noindex`라 검색에는 안 나오지만, 주소를 아는 사람은 로그인 없이 볼 수 있다
 
 원본 HTML은 받아 온 시점의 화면 상태(스크립트 실행 뒤)라서, 다시 실행돼도 겹치지 않게
